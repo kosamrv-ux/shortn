@@ -1,0 +1,20 @@
+# Binaries
+/shortn
+/bin/
+*.exe
+
+# Local SQLite databases
+*.db
+*.db-journal
+
+# Env
+.env
+
+# Go test/coverage artifacts
+*.out
+coverage.html
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
