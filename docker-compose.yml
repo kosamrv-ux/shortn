@@ -1,0 +1,26 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: shortn
+      POSTGRES_PASSWORD: shortn
+      POSTGRES_DB: shortn
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shortn"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    environment:
+      ADDR: ":8080"
+      BASE_URL: http://localhost:8080
+      DATABASE_URL: postgres://shortn:shortn@db:5432/shortn?sslmode=disable
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"

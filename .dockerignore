@@ -1,0 +1,7 @@
+.git
+*.db
+*.db-journal
+.env
+bin/
+*.exe
+README.md
